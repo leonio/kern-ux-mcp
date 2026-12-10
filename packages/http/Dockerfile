@@ -30,7 +30,7 @@ ARG VERSION
 RUN if [ -n "$VERSION" ]; then npm pkg set version="$VERSION" -w packages/http; fi \
 	&& npm run build -w packages/http
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:6abfcb367ebc291572c774c1592a986be2ab26a2486f73093401327495a5962a
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 
 LABEL org.opencontainers.image.source="https://github.com/leonio/kern-ux-mcp" \
 	org.opencontainers.image.licenses="EUPL-1.2" \
