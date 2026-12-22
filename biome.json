@@ -15,6 +15,7 @@
 			"!docs/plan-v2.1/evals",
 			"!samples/basic-layout/assets",
 			"!themes",
+			"!figma",
 			"!**/__snapshots__"
 		]
 	},

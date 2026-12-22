@@ -1,0 +1,482 @@
+{
+  "format": "kern-figma-plan",
+  "kit": {
+    "name": "KERN 2 Design-Kit",
+    "version": "2.4.0"
+  },
+  "components": [
+    "body-default",
+    "button-primary",
+    "button-secondary",
+    "card-default",
+    "divider",
+    "fieldset",
+    "heading-medium",
+    "heading-small",
+    "heading-x-large",
+    "input-e-mail",
+    "input-text",
+    "link-default",
+    "row",
+    "title-default"
+  ],
+  "plan": {
+    "name": "Wohngeld beantragen",
+    "device": "desktop",
+    "width": 1440,
+    "page": true,
+    "children": [
+      {
+        "type": "frame",
+        "name": "header",
+        "direction": "vertical",
+        "gap": "none",
+        "children": [
+          {
+            "type": "frame",
+            "name": "group",
+            "direction": "vertical",
+            "gap": "default",
+            "padding": {
+              "x": "page-margin"
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "group",
+                "direction": "horizontal",
+                "gap": "x-large",
+                "padding": {
+                  "y": "default"
+                },
+                "spaceBetween": true,
+                "children": [
+                  {
+                    "type": "instance",
+                    "component": "title-default",
+                    "texts": {
+                      "title": "Land Schleswig-Holstein"
+                    },
+                    "fill": true
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "nav",
+                "direction": "vertical",
+                "gap": "default",
+                "children": [
+                  {
+                    "type": "frame",
+                    "name": "group",
+                    "direction": "horizontal",
+                    "gap": "x-large",
+                    "children": [
+                      {
+                        "type": "instance",
+                        "component": "link-default",
+                        "variants": {
+                          "alignment": "horizontal",
+                          "state": "default",
+                          "icon": "none"
+                        },
+                        "texts": {
+                          "label": "Start"
+                        }
+                      },
+                      {
+                        "type": "instance",
+                        "component": "link-default",
+                        "variants": {
+                          "alignment": "horizontal",
+                          "state": "default",
+                          "icon": "none"
+                        },
+                        "texts": {
+                          "label": "Leistungen"
+                        }
+                      },
+                      {
+                        "type": "instance",
+                        "component": "link-default",
+                        "variants": {
+                          "alignment": "horizontal",
+                          "state": "default",
+                          "icon": "none"
+                        },
+                        "texts": {
+                          "label": "Kontakt"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "frame",
+        "name": "main",
+        "direction": "vertical",
+        "gap": "large",
+        "padding": {
+          "x": "page-margin"
+        },
+        "children": [
+          {
+            "type": "instance",
+            "component": "heading-x-large",
+            "texts": {
+              "heading": "Wohngeld beantragen"
+            },
+            "fill": true
+          },
+          {
+            "type": "frame",
+            "name": "section: Bevor Sie beginnen",
+            "direction": "vertical",
+            "gap": "default",
+            "children": [
+              {
+                "type": "instance",
+                "component": "heading-medium",
+                "texts": {
+                  "heading": "Bevor Sie beginnen"
+                },
+                "fill": true
+              },
+              {
+                "type": "instance",
+                "component": "body-default",
+                "variants": {
+                  "weight": "regular"
+                },
+                "texts": {
+                  "body": "Der Antrag dauert etwa 15 Minuten. Halten Sie Ihren Mietvertrag und Ihre Einkommensnachweise bereit."
+                },
+                "fill": true
+              }
+            ]
+          },
+          {
+            "type": "instance",
+            "component": "row",
+            "variants": {
+              "layout": "6-6",
+              "device": "desktop"
+            },
+            "slots": {
+              "placeholder-1": [
+                {
+                  "type": "instance",
+                  "component": "card-default",
+                  "variants": {
+                    "surface": "false",
+                    "stretch": "true"
+                  },
+                  "texts": {
+                    "title": "Wer hat Anspruch?"
+                  },
+                  "booleans": {
+                    "preline": false,
+                    "subline": false,
+                    "media": false,
+                    "content-slot": true,
+                    "action bar": false
+                  },
+                  "slots": {
+                    "component": [
+                      {
+                        "type": "instance",
+                        "component": "body-default",
+                        "variants": {
+                          "weight": "regular"
+                        },
+                        "texts": {
+                          "body": "Mieterinnen und Mieter mit geringem Einkommen."
+                        },
+                        "fill": true
+                      }
+                    ]
+                  },
+                  "fill": true
+                }
+              ],
+              "placeholder-2": [
+                {
+                  "type": "instance",
+                  "component": "card-default",
+                  "variants": {
+                    "surface": "false",
+                    "stretch": "true"
+                  },
+                  "texts": {
+                    "title": "Welche Unterlagen?"
+                  },
+                  "booleans": {
+                    "preline": false,
+                    "subline": false,
+                    "media": false,
+                    "content-slot": true,
+                    "action bar": false
+                  },
+                  "slots": {
+                    "component": [
+                      {
+                        "type": "instance",
+                        "component": "body-default",
+                        "variants": {
+                          "weight": "regular"
+                        },
+                        "texts": {
+                          "body": "Mietvertrag, Einkommensnachweise, Ausweis."
+                        },
+                        "fill": true
+                      }
+                    ]
+                  },
+                  "fill": true
+                }
+              ]
+            },
+            "fill": true
+          },
+          {
+            "type": "frame",
+            "name": "form",
+            "direction": "vertical",
+            "gap": "large",
+            "children": [
+              {
+                "type": "instance",
+                "component": "fieldset",
+                "variants": {
+                  "fieldset error": "false",
+                  "legend-type": "default"
+                },
+                "texts": {
+                  "legend": "Ihre Anschrift"
+                },
+                "booleans": {
+                  "hint": false,
+                  "optional": false
+                },
+                "slots": {
+                  "component": [
+                    {
+                      "type": "instance",
+                      "component": "input-text",
+                      "variants": {
+                        "error": "false",
+                        "fieldset error": "false"
+                      },
+                      "nested": [
+                        {
+                          "layer": "form",
+                          "component": "base-form",
+                          "texts": {
+                            "label": "Straße und Hausnummer"
+                          },
+                          "booleans": {
+                            "hint": false,
+                            "optional": false
+                          }
+                        }
+                      ],
+                      "fill": true
+                    },
+                    {
+                      "type": "instance",
+                      "component": "input-text",
+                      "variants": {
+                        "error": "false",
+                        "fieldset error": "false"
+                      },
+                      "nested": [
+                        {
+                          "layer": "form",
+                          "component": "base-form",
+                          "texts": {
+                            "label": "Postleitzahl"
+                          },
+                          "booleans": {
+                            "hint": false,
+                            "optional": false
+                          }
+                        }
+                      ],
+                      "fill": true
+                    },
+                    {
+                      "type": "instance",
+                      "component": "input-text",
+                      "variants": {
+                        "error": "false",
+                        "fieldset error": "false"
+                      },
+                      "nested": [
+                        {
+                          "layer": "form",
+                          "component": "base-form",
+                          "texts": {
+                            "label": "Ort"
+                          },
+                          "booleans": {
+                            "hint": false,
+                            "optional": false
+                          }
+                        }
+                      ],
+                      "fill": true
+                    }
+                  ]
+                },
+                "fill": true
+              },
+              {
+                "type": "instance",
+                "component": "input-e-mail",
+                "variants": {
+                  "error": "false",
+                  "fieldset error": "false"
+                },
+                "nested": [
+                  {
+                    "layer": "form",
+                    "component": "base-form",
+                    "texts": {
+                      "label": "E-Mail-Adresse",
+                      "hint": "Wir schicken Ihnen die Eingangsbestätigung."
+                    },
+                    "booleans": {
+                      "hint": true,
+                      "optional": false
+                    }
+                  }
+                ],
+                "fill": true
+              },
+              {
+                "type": "frame",
+                "name": "group",
+                "direction": "horizontal",
+                "gap": "default",
+                "wrap": true,
+                "children": [
+                  {
+                    "type": "instance",
+                    "component": "button-secondary",
+                    "variants": {
+                      "state": "default",
+                      "icon": "none"
+                    },
+                    "texts": {
+                      "label": "Zurück"
+                    }
+                  },
+                  {
+                    "type": "instance",
+                    "component": "button-primary",
+                    "variants": {
+                      "state": "default",
+                      "icon": "none"
+                    },
+                    "texts": {
+                      "label": "Weiter"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "frame",
+        "name": "footer",
+        "direction": "vertical",
+        "gap": "large",
+        "children": [
+          {
+            "type": "frame",
+            "name": "group",
+            "direction": "vertical",
+            "gap": "default",
+            "padding": {
+              "x": "page-margin"
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "group",
+                "direction": "vertical",
+                "gap": "large",
+                "children": [
+                  {
+                    "type": "instance",
+                    "component": "divider",
+                    "variants": {
+                      "decorative": "true"
+                    },
+                    "fill": true
+                  },
+                  {
+                    "type": "frame",
+                    "name": "grid",
+                    "direction": "vertical",
+                    "gap": "large",
+                    "children": [
+                      {
+                        "type": "instance",
+                        "component": "heading-small",
+                        "texts": {
+                          "heading": "Service"
+                        },
+                        "fill": true
+                      },
+                      {
+                        "type": "frame",
+                        "name": "group",
+                        "direction": "vertical",
+                        "gap": "default",
+                        "children": [
+                          {
+                            "type": "instance",
+                            "component": "link-default",
+                            "variants": {
+                              "alignment": "horizontal",
+                              "state": "default",
+                              "icon": "none"
+                            },
+                            "texts": {
+                              "label": "Kontakt"
+                            }
+                          },
+                          {
+                            "type": "instance",
+                            "component": "link-default",
+                            "variants": {
+                              "alignment": "horizontal",
+                              "state": "default",
+                              "icon": "none"
+                            },
+                            "texts": {
+                              "label": "Barrierefreiheit"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

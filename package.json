@@ -47,6 +47,8 @@
 		"pre-commit": "pnpm lint && pnpm check-version",
 		"knowledge:import": "tsx tools/knowledge/import.ts",
 		"skills:build": "tsx tools/skills/build.ts",
+		"figma:import-plugin": "tsx tools/figma/import-plugin.ts",
+		"figma:plan": "tsx tools/figma/import-plugin.ts --plan",
 		"theme:import": "tsx tools/theme/import.ts",
 		"theme:presets": "tsx tools/theme/presets.ts",
 		"listing:sizes": "tsx tools/listing/sizes.ts",
