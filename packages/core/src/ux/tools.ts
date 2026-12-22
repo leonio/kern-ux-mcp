@@ -24,6 +24,7 @@ import { STACK_CLASSES } from "./templates/form.js";
 import { buildPage } from "./templates/page.js";
 import { buildSection } from "./templates/section.js";
 import { buildUtilityReference } from "./templates/utility-reference.js";
+import { buildCreateThemeTool } from "./theme/tool.js";
 import { buildComponentDocsTool } from "./tool-builders/component-docs.js";
 import {
 	type ComponentToolStrategy,
@@ -520,6 +521,9 @@ export function createTools(registry: Registry): ToolRegistry {
 
 	// HTML to a design in Figma, built by Figma's MCP server from the KERN kit.
 	toolDefs.push(buildPlanFigmaDesignTool());
+
+	// A brand's colours as a KERN theme, in CSS and in Figma's Foundations.
+	toolDefs.push(buildCreateThemeTool());
 
 	// One get_* tool per component in COMPONENT_TOOLS, in registry order and titled
 	// from the registry. Registry components without an entry get no tool.

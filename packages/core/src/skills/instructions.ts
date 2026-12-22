@@ -8,6 +8,7 @@ export const SKILL_ROUTES: Readonly<Record<string, string>> = {
 	"kern-forms": "for a form or a multi-step form",
 	"kern-page-layout": "for a whole page (with kern-forms for a form on it)",
 	"kern-review": "for HTML to check or fix",
+	"kern-theme": "for other colours, such as a Bundesland's, in HTML or Figma",
 };
 
 /** The names of the skills the server serves, sorted: the folders of skills/. */

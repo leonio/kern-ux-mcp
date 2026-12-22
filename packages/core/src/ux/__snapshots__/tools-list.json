@@ -4657,6 +4657,230 @@
     }
   },
   {
+    "name": "create_theme",
+    "title": "Create a KERN Theme",
+    "description": "KERN UX: Brand colours (e.g. a Bundesland's) as a contrast-checked KERN theme: CSS and a use_figma script. figma: replace if the plan lacks modes.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "primary": {
+          "type": "string",
+          "description": "#rrggbb"
+        },
+        "secondary": {
+          "type": "string"
+        },
+        "neutral": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "kern"
+          ]
+        },
+        "figma": {
+          "type": "string",
+          "enum": [
+            "add",
+            "replace"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "primary"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean",
+          "description": "Every contrast check passed, in light and dark."
+        },
+        "ramps": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "description": "Each brand colour's 20-step ramp as hex; the brand colour is unchanged at its anchor."
+        },
+        "anchors": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "roles": {
+          "type": "object",
+          "properties": {
+            "light": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "dark": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "light",
+            "dark"
+          ],
+          "additionalProperties": false,
+          "description": "The colour roles the theme changes, with the colour each uses."
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "type": "number"
+            },
+            "failed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "light",
+                      "dark"
+                    ]
+                  },
+                  "foreground": {
+                    "type": "string"
+                  },
+                  "background": {
+                    "type": "string"
+                  },
+                  "ratio": {
+                    "type": "number"
+                  },
+                  "min": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "foreground",
+                  "background",
+                  "ratio",
+                  "min"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "passed",
+            "failed"
+          ],
+          "additionalProperties": false
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "css": {
+          "type": "string",
+          "description": "Load after kern.css."
+        },
+        "figma": {
+          "type": "object",
+          "properties": {
+            "script": {
+              "type": "string",
+              "description": "Code for Figma's use_figma, to run in the team's copy of the KERN 2 Foundations."
+            },
+            "modes": {
+              "type": "object",
+              "properties": {
+                "light": {
+                  "type": "string"
+                },
+                "dark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "light",
+                "dark"
+              ],
+              "additionalProperties": false
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "script",
+            "modes",
+            "steps"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "name",
+        "ok",
+        "ramps",
+        "anchors",
+        "roles",
+        "checks",
+        "warnings",
+        "css",
+        "figma"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
     "name": "get_accordion",
     "title": "KERN Accordion",
     "description": "KERN UX: HTML for accordions, built on <details> and <summary>. mode 'single' (default) takes title and content; mode 'group' takes items, each with title and content. Sending items without content selects group. Several collapsible topics under headings; for a single one, get_disclosure.",

@@ -47,6 +47,7 @@
 		"pre-commit": "pnpm lint && pnpm check-version",
 		"knowledge:import": "tsx tools/knowledge/import.ts",
 		"skills:build": "tsx tools/skills/build.ts",
+		"theme:import": "tsx tools/theme/import.ts",
 		"listing:sizes": "tsx tools/listing/sizes.ts",
 		"eval": "tsx tools/eval/run.ts",
 		"eval:compare": "tsx tools/eval/compare.ts"
