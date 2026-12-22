@@ -39,6 +39,7 @@ describe.each(MCP_ERAS)("MCP resources over $era", ({ era, connect }) => {
 			"skill://kern-forms/SKILL.md",
 			"skill://kern-page-layout/SKILL.md",
 			"skill://kern-review/SKILL.md",
+			"skill://kern-theme/SKILL.md",
 		]);
 		expect(resources.find((resource) => resource.name === "button")).toEqual({
 			uri: "kern://components/button",

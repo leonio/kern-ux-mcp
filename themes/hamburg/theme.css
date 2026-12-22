@@ -1,0 +1,67 @@
+/* KERN theme "Hamburg", made by kern-ux's create_theme from @kern-ux/native 2.8.2. Load it after kern.css. */
+:root {
+  /* hamburg-primary: from #003063, unchanged at 850 */
+  --kern-color-hamburg-primary-025: oklch(96.48% 0.0056 254.72);
+  --kern-color-hamburg-primary-050: oklch(93.66% 0.0094 254.72);
+  --kern-color-hamburg-primary-100: oklch(91.05% 0.015 254.72);
+  --kern-color-hamburg-primary-150: oklch(86.4% 0.0227 254.72);
+  --kern-color-hamburg-primary-200: oklch(81.76% 0.0303 254.72);
+  --kern-color-hamburg-primary-250: oklch(77.88% 0.0367 254.72);
+  --kern-color-hamburg-primary-300: oklch(75.2% 0.0419 254.72);
+  --kern-color-hamburg-primary-350: oklch(70.6% 0.0492 254.72);
+  --kern-color-hamburg-primary-400: oklch(66.79% 0.0557 254.72);
+  --kern-color-hamburg-primary-450: oklch(62.84% 0.0618 254.72);
+  --kern-color-hamburg-primary-500: oklch(56.65% 0.0713 254.72);
+  --kern-color-hamburg-primary-550: oklch(53.04% 0.0771 254.72);
+  --kern-color-hamburg-primary-600: oklch(49.91% 0.0811 254.72);
+  --kern-color-hamburg-primary-650: oklch(46.34% 0.0853 254.72);
+  --kern-color-hamburg-primary-700: oklch(41.81% 0.0916 254.72);
+  --kern-color-hamburg-primary-750: oklch(38.04% 0.095 254.72);
+  --kern-color-hamburg-primary-800: oklch(33.52% 0.0991 254.72);
+  --kern-color-hamburg-primary-850: oklch(31.33% 0.1022 254.72);
+  --kern-color-hamburg-primary-900: oklch(25.02% 0.0823 254.72);
+  --kern-color-hamburg-primary-950: oklch(20.27% 0.0672 254.72);
+  /* hamburg-secondary: from #e10019, unchanged at 550 */
+  --kern-color-hamburg-secondary-025: oklch(96.67% 0.0164 26.94);
+  --kern-color-hamburg-secondary-050: oklch(94.01% 0.0301 26.94);
+  --kern-color-hamburg-secondary-100: oklch(91.55% 0.0434 26.94);
+  --kern-color-hamburg-secondary-150: oklch(87.19% 0.0684 26.94);
+  --kern-color-hamburg-secondary-200: oklch(82.88% 0.0952 26.94);
+  --kern-color-hamburg-secondary-250: oklch(79.29% 0.1194 26.94);
+  --kern-color-hamburg-secondary-300: oklch(76.82% 0.1371 26.94);
+  --kern-color-hamburg-secondary-350: oklch(72.57% 0.1648 26.94);
+  --kern-color-hamburg-secondary-400: oklch(69.01% 0.1845 26.94);
+  --kern-color-hamburg-secondary-450: oklch(65.3% 0.2022 26.94);
+  --kern-color-hamburg-secondary-500: oklch(59.39% 0.2224 26.94);
+  --kern-color-hamburg-secondary-550: oklch(57.22% 0.2332 26.94);
+  --kern-color-hamburg-secondary-600: oklch(52.53% 0.2142 26.94);
+  --kern-color-hamburg-secondary-650: oklch(48.75% 0.1988 26.94);
+  --kern-color-hamburg-secondary-700: oklch(43.94% 0.1792 26.94);
+  --kern-color-hamburg-secondary-750: oklch(39.93% 0.1629 26.94);
+  --kern-color-hamburg-secondary-800: oklch(35.1% 0.1433 26.94);
+  --kern-color-hamburg-secondary-850: oklch(30.66% 0.1253 26.94);
+  --kern-color-hamburg-secondary-900: oklch(26.13% 0.107 26.94);
+  --kern-color-hamburg-secondary-950: oklch(21.15% 0.087 26.94);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --kern-color-action-default: var(--kern-color-hamburg-primary-850);
+    --kern-color-decorative-brand-default: var(--kern-color-hamburg-secondary-550);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kern-color-action-default: var(--kern-color-hamburg-primary-150);
+    --kern-color-decorative-brand-default: var(--kern-color-hamburg-secondary-550);
+  }
+}
+[data-kern-theme=light],
+.kern-light {
+  --kern-color-action-default: var(--kern-color-hamburg-primary-850);
+  --kern-color-decorative-brand-default: var(--kern-color-hamburg-secondary-550);
+}
+[data-kern-theme=dark],
+.kern-dark {
+  --kern-color-action-default: var(--kern-color-hamburg-primary-150);
+  --kern-color-decorative-brand-default: var(--kern-color-hamburg-secondary-550);
+}

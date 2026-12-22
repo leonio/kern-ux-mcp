@@ -1,6 +1,6 @@
 # Figma designs, click dummies and themes: the design
 
-Status: written on 2026-10-15. F8 to F11 come from reading the kit itself the same day, through Figma's MCP server and a capture of the file. Figma designs from HTML ([section 5](#5-figma-designs-from-composed-screens)) are built, and not yet run in a real Figma file; themes and click dummies are not built. [Section 8](#8-decisions-2026-10-15) has the decisions confirmed with the maintainer, and [section 9](#9-open-questions) the questions still open.
+Status: written on 2026-10-15. F8 to F11 come from reading the kit itself the same day, through Figma's MCP server and a capture of the file. Figma designs from HTML ([section 5](#5-figma-designs-from-composed-screens)) are built, and not yet run in a real Figma file; themes are built as described in [4.1](#41-themes-as-built-2026-12-22), and not yet run in a real Figma file either; click dummies are not built. [Section 8](#8-decisions-2026-10-15) has the decisions confirmed with the maintainer, and [section 9](#9-open-questions) the questions still open.
 
 ## 1. The goal
 
@@ -200,6 +200,28 @@ The kit's colours work as in CSS ([F9](#f9-figmas-variables-are-kerns-css-variab
 - How many modes a collection may have depends on the plan. **Extended collections**, which Figma's skills recommend for brand themes, would let a work file override the Foundations without a copy, but they're Enterprise only. Modes in the team's copy work on any plan that publishes libraries.
 - The brand role differs between Figma and CSS today. A theme sets it explicitly, so the two agree.
 
+### 4.1 Themes as built (2026-12-22)
+
+Decision 3 changed: a theme takes a brand's exact colours. What's built, in [packages/core/src/ux/theme](../packages/core/src/ux/theme):
+
+- **KERN's colours as data.** `pnpm theme:import <unpacked @kern-ux/native>` reads `primitives/_colors.scss` (11 ramps, 20 steps, OKLCH) and `_theme.scss` (the 34 roles that alias a primitive, light and dark) into `kern-colors.generated.ts`. This is T0's colour part, taken from the npm package instead of the packer.
+- **A ramp per brand colour.** Each step gets KERN's contrast against white for that step (averaged over KERN's ramps), the brand's hue, and the chroma curve of the KERN ramp of the nearest hue, scaled to the brand's chroma. The brand colour itself goes in unchanged at the step whose contrast it has, the anchor. Built from `#2044aa`, it rebuilds KERN's darkblue to within 0.002 lightness.
+- **Roles.** `action-default` takes the brand colour where the action checks pass, otherwise the passing step nearest to it; dark mode starts from the mirror of the light step (KERN's 700 and 300). `decorative-brand-default` is the brand colour where it has 3:1 on the mode's background. `neutral` moves every role on KERN's greys to its ramp at the same step. Feedback, focus and visited stay KERN's.
+- **Checks,** per mode: text, muted text, visited and action on the six layout backgrounds (4.5:1), focus on them (3:1), the button label on the action colour, inverse text, form input borders (3:1), feedback text on its background. Warnings when the action hue is within 20° of a feedback ramp or 25° of the visited violet.
+- **CSS:** the ramps on `:root`, then KERN's four theme blocks with only the changed roles. Checked in Chromium against `kern.min.css` 2.8.2: buttons and links follow in light, dark and inside `kern-level-1`.
+- **Figma:** a `use_figma` script for the team's Foundations copy. It creates `color/<slug>-<colour>/<step>` in `01_Fidelity` (High: the colour, Low: its lightness in grey), then either adds `<name>-Light` and `<name>-Dark` to `03_Theme-Mode`, copied from Dachmarke's (`figma: "add"`), or rewrites Dachmarke's modes (`"replace"`, for plans without modes). Variables match by name with `/` and `-` alike. Tested against a fake of the Plugin API only.
+- **`create_theme`** (595 characters of listing, which now stands at 119,996 of 120,000) and the **`kern-theme`** skill.
+
+### 4.2 Themes in a Design-Kit copy, on Starter (2026-12-22)
+
+Stephen's Figma account is a Starter team with a View seat: no library publishing, one mode per local collection, and 20 MCP calls a month, `use_figma` included. What we learned in his SH copy of the kit:
+
+- `getVariableCollectionByIdAsync` returns the library's collections with their mode names. The library has two collections called `03_Theme-Mode` (Light/Dark, and Light/Dark/Accent) and duplicate variable names inside one collection (old versions 1/255 apart). No node checked set explicit modes.
+- `use_figma` refuses `figma.loadAllPagesAsync`; pages load one by one.
+- A second mode on a local collection is refused ("Limited to 1 modes only").
+
+So a Land goes into a kit copy as a **development plugin** the designer runs in the desktop app, which has no call limit ([figma-plugin.runtime.ts](../packages/core/src/ux/theme/figma-plugin.runtime.ts)): it mirrors each library collection as a local one-mode collection of the same name (the Accent one as `03_Theme-Mode Accent`), rebinds every fill and stroke on every page, then applies the theme's ramps, the remap of KERN's darkblue and neutral ramps onto the Land's, and the light-mode roles. The next Land in the same copy changes only colours. `create_theme` returns it as `figma.kitPlugin`; `pnpm theme:presets` writes it to `themes/<slug>/figma-plugin/`.
+
 ## 5. Figma designs from composed screens
 
 Built on 2026-10-15 in `packages/core/src/ux/figma/`, and not yet run in a real Figma file.
@@ -267,7 +289,7 @@ Nothing in it names this repo's tools (bundle design rule 7).
 
 1. **For designers.** They link the KERN kit in Figma and design there, and they iterate in HTML with this server.
 2. **Our server doesn't call Figma.** The assistant uses both servers: ours returns plans, rules, themes and checks; Figma's draws.
-3. **Themes move roles to other KERN ramps at the same steps, and set brand accents and backgrounds.** Colours of one's own are out of scope.
+3. ~~**Themes move roles to other KERN ramps at the same steps, and set brand accents and backgrounds.** Colours of one's own are out of scope.~~ **Changed on 2026-12-22:** themes use a brand's exact colours, such as a Bundesland's, as new ramps built to KERN's step contrasts, with every role checked per theme ([4.1](#41-themes-as-built-2026-12-22)).
 4. **Themes cover light and dark.**
 5. **Figma's colours:** designers change them in Figma's UI today. We try giving the assistant instructions to make the same change through Figma's MCP server.
 6. **The kit's component names match those on kern-ux.de.** The maintainer sends the list.
@@ -295,8 +317,8 @@ Each step can be released on its own:
 | F1 | here | The kit map, the plan, the script; `plan_figma_design` | the kit's names | built |
 | F2 | here | `create_figma_design`; removed in 2.1, where F6 makes it the `kern-figma-design` skill | F1 | built |
 | F2b | here | The first run in a real Figma file, and the fixes it brings | a Full seat, a file that links the kit | next |
-| T0 | packer, then here | `tokens.json`; `get_tokens` from the bundle; a test that every `--kern-*` name in our source exists | — | |
-| T1 | here | the `kern-theme` skill, `create_theme` with its checks and its Figma modes, the theme option of `render_page` | T0, a listing trim | |
+| T0 | packer, then here | `tokens.json`; `get_tokens` from the bundle; a test that every `--kern-*` name in our source exists | — | the colours only, here: `pnpm theme:import` (2026-12-22) |
+| T1 | here | the `kern-theme` skill, `create_theme` with its checks and its Figma modes, the theme option of `render_page` | T0, a listing trim | built without the `render_page` option (2026-12-22) |
 | F3 | here | Click dummies: frames and prototype links, the low-fidelity variant; the HTML step script | F2b | |
 | F4 | here | Themes in Figma: the modes from `create_theme` applied in a Foundations copy | T1, a test account | |
 | K-F | packer | Optional: the Figma capture as a source, so a test notices when a new kit version changes a name the map uses ([section 7](#7-asks-for-the-packer)) | a capture; the decoder's property definitions | later |
