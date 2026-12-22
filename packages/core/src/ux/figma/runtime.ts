@@ -39,7 +39,10 @@ async function buildKernScreen(plan, keys) {
     if (Object.prototype.hasOwnProperty.call(imported, name)) return imported[name];
     var node = null;
     var key = keys[name];
-    if (!key) {
+    if (key && typeof key === "object") {
+      // The KERN Import plugin passes the kit's own component, found in the file.
+      node = key;
+    } else if (!key) {
       if (report.missing.indexOf(name) < 0) report.missing.push(name);
     } else {
       try {
@@ -310,7 +313,7 @@ async function buildKernScreen(plan, keys) {
       }
       var label = figma.createText();
       label.fontName = placeholderFont;
-      label.characters = name + ": no key in KEYS";
+      label.characters = name + ": not found in the kit";
       box.appendChild(label);
     } catch (error) {
       warn("Placeholders have no label: " + message(error));
