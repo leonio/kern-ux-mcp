@@ -34,4 +34,22 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
 			"Silver is reserved for the Ministerpräsident and the Staatskanzlei and is left out.",
 		],
 	},
+	{
+		name: "Hamburg",
+		colors: {
+			// The blue of hamburg.de's page background.
+			primary: "#003063",
+			// The red of hamburg.de's banner and coat of arms.
+			secondary: "#e10019",
+		},
+		action: "primary",
+		brand: "secondary",
+		source:
+			"Sampled from a screenshot of hamburg.de on 2026-12-22, not from an official style guide",
+		notes: [
+			"The colours are taken from the website, not from Hamburg's corporate design manual: replace them if the manual gives other values.",
+			"The blue is the action colour: links and buttons use it exactly in light mode, and its ramp elsewhere.",
+			"The red is the decorative brand colour. The header logo's red (#e30613) and the wave's blue (#0566b2) are close variants and aren't used.",
+		],
+	},
 ];
