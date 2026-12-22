@@ -12,8 +12,7 @@ Colours from: Marken-Manual.SH, 3.7 Farbsystem, schleswig-holstein.de, last upda
 ## Files
 
 - `theme.css`: load after `kern.css`.
-- `figma-kit.js`: run with Figma's `use_figma` in a copy of the KERN 2 Design-Kit. It makes the kit's library colours local, rebinds every component to them, and sets this theme. Works on any Figma plan.
-- `figma-kit-colours-only.js`: the same for a copy `figma-kit.js` (of any Land) has already run in: only the colours change.
+- `figma-plugin/`: a Figma development plugin for a copy of the KERN 2 Design-Kit, on any plan. It makes the kit's library colours local, rebinds every page to them, and sets this theme in light mode. `HOW-TO-RUN.md` says how.
 - `figma-foundations.js`: for a copy of the KERN 2 Foundations instead, on a plan that publishes libraries. It rewrites the Dachmarke modes.
 
 ## Ramps

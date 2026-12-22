@@ -4830,9 +4830,22 @@
               "type": "string",
               "description": "Code for Figma's use_figma, to run in the team's copy of the KERN 2 Foundations."
             },
-            "kitScript": {
-              "type": "string",
-              "description": "Code for use_figma in a copy of the KERN 2 Design-Kit, on any plan: localizes the kit's library colours, rebinds the components, sets the theme."
+            "kitPlugin": {
+              "type": "object",
+              "properties": {
+                "manifest": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "manifest",
+                "code"
+              ],
+              "additionalProperties": false,
+              "description": "A Figma development plugin (manifest.json and code.js) for a copy of the KERN 2 Design-Kit, on any plan: makes the kit's library colours local, rebinds every page, sets the theme in light mode."
             },
             "modes": {
               "type": "object",
@@ -4859,7 +4872,7 @@
           },
           "required": [
             "script",
-            "kitScript",
+            "kitPlugin",
             "modes",
             "steps"
           ],

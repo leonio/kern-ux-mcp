@@ -212,6 +212,16 @@ Decision 3 changed: a theme takes a brand's exact colours. What's built, in [pac
 - **Figma:** a `use_figma` script for the team's Foundations copy. It creates `color/<slug>-<colour>/<step>` in `01_Fidelity` (High: the colour, Low: its lightness in grey), then either adds `<name>-Light` and `<name>-Dark` to `03_Theme-Mode`, copied from Dachmarke's (`figma: "add"`), or rewrites Dachmarke's modes (`"replace"`, for plans without modes). Variables match by name with `/` and `-` alike. Tested against a fake of the Plugin API only.
 - **`create_theme`** (595 characters of listing, which now stands at 119,996 of 120,000) and the **`kern-theme`** skill.
 
+### 4.2 Themes in a Design-Kit copy, on Starter (2026-12-22)
+
+Stephen's Figma account is a Starter team with a View seat: no library publishing, one mode per local collection, and 20 MCP calls a month, `use_figma` included. What we learned in his SH copy of the kit:
+
+- `getVariableCollectionByIdAsync` returns the library's collections with their mode names. The library has two collections called `03_Theme-Mode` (Light/Dark, and Light/Dark/Accent) and duplicate variable names inside one collection (old versions 1/255 apart). No node checked set explicit modes.
+- `use_figma` refuses `figma.loadAllPagesAsync`; pages load one by one.
+- A second mode on a local collection is refused ("Limited to 1 modes only").
+
+So a Land goes into a kit copy as a **development plugin** the designer runs in the desktop app, which has no call limit ([figma-plugin.runtime.ts](../packages/core/src/ux/theme/figma-plugin.runtime.ts)): it mirrors each library collection as a local one-mode collection of the same name (the Accent one as `03_Theme-Mode Accent`), rebinds every fill and stroke on every page, then applies the theme's ramps, the remap of KERN's darkblue and neutral ramps onto the Land's, and the light-mode roles. The next Land in the same copy changes only colours. `create_theme` returns it as `figma.kitPlugin`; `pnpm theme:presets` writes it to `themes/<slug>/figma-plugin/`.
+
 ## 5. Figma designs from composed screens
 
 Built on 2026-10-15 in `packages/core/src/ux/figma/`, and not yet run in a real Figma file.
