@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { ToolDef } from "../tool-builders/shared.js";
 import { figmaThemePlan, figmaThemeScript } from "./figma.js";
+import { figmaKitScript, kitThemePlan } from "./figma-kit.js";
 import { createTheme, MODES, rampHex, themeCss } from "./theme.js";
 
 /** Checked in the handler: a pattern per colour would cost the listing 120 characters. */
@@ -47,6 +48,11 @@ const outputSchema = z.object({
 			.string()
 			.describe(
 				"Code for Figma's use_figma, to run in the team's copy of the KERN 2 Foundations.",
+			),
+		kitScript: z
+			.string()
+			.describe(
+				"Code for use_figma in a copy of the KERN 2 Design-Kit, on any plan: localizes the kit's library colours, rebinds the components, sets the theme.",
 			),
 		modes: z.object({ light: z.string(), dark: z.string() }),
 		steps: z.array(z.string()),
@@ -113,6 +119,7 @@ export function buildCreateThemeTool(): ToolDef {
 				css: themeCss(theme),
 				figma: {
 					script: figmaThemeScript(plan),
+					kitScript: figmaKitScript(kitThemePlan(theme)),
 					modes: plan.modes,
 					steps: figmaThemeSteps(how, plan.modes),
 				},
@@ -131,6 +138,7 @@ export function figmaThemeSteps(
 		how === "add"
 			? `It returns a report. If errors says Figma refused a new mode, the plan has no modes: call create_theme again with figma: "replace". Otherwise the modes ${modes.light} and ${modes.dark} sit next to KERN's Dachmarke modes.`
 			: "It returns a report: Dachmarke-Light and Dachmarke-Dark now hold the theme in this copy.",
+		"On a Figma plan that can't publish libraries (Starter), skip the Foundations: run kitScript with use_figma in a copy of the Design-Kit instead. It makes the colours local to that file and themes every component there; for the next theme in the same copy, its colours only.",
 		"Report missing (role variables the copy doesn't have) and errors to the designer. Then the designer publishes the Foundations copy, points the kit copy at it as its library, and publishes the kit.",
 		how === "add"
 			? `In a work file that links both copies, the designer sets 03_Theme-Mode to ${modes.light} or ${modes.dark} on a page or frame: the kit's components follow.`

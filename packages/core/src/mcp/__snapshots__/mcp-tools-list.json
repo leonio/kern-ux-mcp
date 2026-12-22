@@ -4839,6 +4839,10 @@
                 "type": "string",
                 "description": "Code for Figma's use_figma, to run in the team's copy of the KERN 2 Foundations."
               },
+              "kitScript": {
+                "type": "string",
+                "description": "Code for use_figma in a copy of the KERN 2 Design-Kit, on any plan: localizes the kit's library colours, rebinds the components, sets the theme."
+              },
               "modes": {
                 "type": "object",
                 "properties": {
@@ -4864,6 +4868,7 @@
             },
             "required": [
               "script",
+              "kitScript",
               "modes",
               "steps"
             ],

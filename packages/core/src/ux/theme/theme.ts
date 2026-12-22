@@ -78,7 +78,7 @@ const KERN_ROLES = KERN_COLORS.roles as Record<
 const ACTION_STEPS: Record<Mode, { kern: KernStep; allowed: KernStep[] }> = {
 	light: {
 		kern: "700",
-		allowed: ["550", "600", "650", "700", "750", "800", "850"],
+		allowed: ["550", "600", "650", "700", "750", "800", "850", "900", "950"],
 	},
 	dark: { kern: "300", allowed: ["150", "200", "250", "300", "350", "400"] },
 };

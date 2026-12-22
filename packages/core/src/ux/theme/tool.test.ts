@@ -21,6 +21,7 @@ describe("create_theme", () => {
 		expect(out.checks.passed).toBeGreaterThan(50);
 		expect(out.css).toContain("--kern-color-action-default");
 		expect(out.figma.script).toContain("applyKernTheme(PLAN, COLLECTIONS)");
+		expect(out.figma.kitScript).toContain("themeKernKit(PLAN)");
 		expect(out.figma.modes).toEqual({
 			light: "Bayern-Light",
 			dark: "Bayern-Dark",

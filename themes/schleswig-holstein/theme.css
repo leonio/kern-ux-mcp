@@ -1,0 +1,168 @@
+/* KERN theme "Schleswig-Holstein", made by kern-ux's create_theme from @kern-ux/native 2.8.2. Load it after kern.css. */
+:root {
+  /* schleswig-holstein-primary: from #003064, unchanged at 850 */
+  --kern-color-schleswig-holstein-primary-025: oklch(96.48% 0.0057 255.05);
+  --kern-color-schleswig-holstein-primary-050: oklch(93.66% 0.0096 255.05);
+  --kern-color-schleswig-holstein-primary-100: oklch(91.05% 0.0152 255.05);
+  --kern-color-schleswig-holstein-primary-150: oklch(86.4% 0.023 255.05);
+  --kern-color-schleswig-holstein-primary-200: oklch(81.77% 0.0307 255.05);
+  --kern-color-schleswig-holstein-primary-250: oklch(77.88% 0.0372 255.05);
+  --kern-color-schleswig-holstein-primary-300: oklch(75.2% 0.0425 255.05);
+  --kern-color-schleswig-holstein-primary-350: oklch(70.6% 0.0499 255.05);
+  --kern-color-schleswig-holstein-primary-400: oklch(66.79% 0.0565 255.05);
+  --kern-color-schleswig-holstein-primary-450: oklch(62.84% 0.0626 255.05);
+  --kern-color-schleswig-holstein-primary-500: oklch(56.66% 0.0723 255.05);
+  --kern-color-schleswig-holstein-primary-550: oklch(53.05% 0.0782 255.05);
+  --kern-color-schleswig-holstein-primary-600: oklch(49.92% 0.0822 255.05);
+  --kern-color-schleswig-holstein-primary-650: oklch(46.35% 0.0865 255.05);
+  --kern-color-schleswig-holstein-primary-700: oklch(41.83% 0.0929 255.05);
+  --kern-color-schleswig-holstein-primary-750: oklch(38.06% 0.0964 255.05);
+  --kern-color-schleswig-holstein-primary-800: oklch(33.54% 0.1005 255.05);
+  --kern-color-schleswig-holstein-primary-850: oklch(31.41% 0.1036 255.05);
+  --kern-color-schleswig-holstein-primary-900: oklch(25.03% 0.0833 255.05);
+  --kern-color-schleswig-holstein-primary-950: oklch(20.28% 0.068 255.05);
+  /* schleswig-holstein-secondary: from #d4004b, unchanged at 550 */
+  --kern-color-schleswig-holstein-secondary-025: oklch(96.69% 0.0164 13.49);
+  --kern-color-schleswig-holstein-secondary-050: oklch(94.04% 0.0302 13.49);
+  --kern-color-schleswig-holstein-secondary-100: oklch(91.61% 0.0435 13.49);
+  --kern-color-schleswig-holstein-secondary-150: oklch(87.28% 0.0687 13.49);
+  --kern-color-schleswig-holstein-secondary-200: oklch(82.99% 0.0958 13.49);
+  --kern-color-schleswig-holstein-secondary-250: oklch(79.41% 0.1192 13.49);
+  --kern-color-schleswig-holstein-secondary-300: oklch(76.93% 0.1344 13.49);
+  --kern-color-schleswig-holstein-secondary-350: oklch(72.62% 0.1564 13.49);
+  --kern-color-schleswig-holstein-secondary-400: oklch(69.05% 0.1751 13.49);
+  --kern-color-schleswig-holstein-secondary-450: oklch(65.32% 0.1919 13.49);
+  --kern-color-schleswig-holstein-secondary-500: oklch(59.39% 0.2111 13.49);
+  --kern-color-schleswig-holstein-secondary-550: oklch(55.39% 0.2213 13.49);
+  --kern-color-schleswig-holstein-secondary-600: oklch(52.62% 0.2104 13.49);
+  --kern-color-schleswig-holstein-secondary-650: oklch(48.83% 0.1953 13.49);
+  --kern-color-schleswig-holstein-secondary-700: oklch(44.01% 0.1761 13.49);
+  --kern-color-schleswig-holstein-secondary-750: oklch(39.99% 0.16 13.49);
+  --kern-color-schleswig-holstein-secondary-800: oklch(35.15% 0.1408 13.49);
+  --kern-color-schleswig-holstein-secondary-850: oklch(30.71% 0.1231 13.49);
+  --kern-color-schleswig-holstein-secondary-900: oklch(26.17% 0.1051 13.49);
+  --kern-color-schleswig-holstein-secondary-950: oklch(21.19% 0.0855 13.49);
+  /* schleswig-holstein-neutral: from #a4adb6, unchanged at 300 */
+  --kern-color-schleswig-holstein-neutral-025: oklch(96.48% 0.0022 248.05);
+  --kern-color-schleswig-holstein-neutral-050: oklch(93.66% 0.0037 248.05);
+  --kern-color-schleswig-holstein-neutral-100: oklch(91.06% 0.0059 248.05);
+  --kern-color-schleswig-holstein-neutral-150: oklch(86.41% 0.0089 248.05);
+  --kern-color-schleswig-holstein-neutral-200: oklch(81.77% 0.0119 248.05);
+  --kern-color-schleswig-holstein-neutral-250: oklch(77.89% 0.0144 248.05);
+  --kern-color-schleswig-holstein-neutral-300: oklch(74.33% 0.0165 248.05);
+  --kern-color-schleswig-holstein-neutral-350: oklch(70.6% 0.0194 248.05);
+  --kern-color-schleswig-holstein-neutral-400: oklch(66.78% 0.0219 248.05);
+  --kern-color-schleswig-holstein-neutral-450: oklch(62.82% 0.0243 248.05);
+  --kern-color-schleswig-holstein-neutral-500: oklch(56.62% 0.0281 248.05);
+  --kern-color-schleswig-holstein-neutral-550: oklch(52.99% 0.0303 248.05);
+  --kern-color-schleswig-holstein-neutral-600: oklch(49.83% 0.0319 248.05);
+  --kern-color-schleswig-holstein-neutral-650: oklch(46.24% 0.0336 248.05);
+  --kern-color-schleswig-holstein-neutral-700: oklch(41.67% 0.036 248.05);
+  --kern-color-schleswig-holstein-neutral-750: oklch(37.86% 0.0374 248.05);
+  --kern-color-schleswig-holstein-neutral-800: oklch(33.28% 0.039 248.05);
+  --kern-color-schleswig-holstein-neutral-850: oklch(29.07% 0.0402 248.05);
+  --kern-color-schleswig-holstein-neutral-900: oklch(24.79% 0.0397 248.05);
+  --kern-color-schleswig-holstein-neutral-950: oklch(20.09% 0.0314 248.05);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --kern-color-layout-border: var(--kern-color-schleswig-holstein-neutral-500);
+    --kern-color-layout-border-level-1: var(--kern-color-schleswig-holstein-neutral-600);
+    --kern-color-layout-border-level-2: var(--kern-color-schleswig-holstein-neutral-500);
+    --kern-color-layout-text-default: var(--kern-color-schleswig-holstein-neutral-950);
+    --kern-color-layout-text-muted: var(--kern-color-schleswig-holstein-neutral-650);
+    --kern-color-layout-text-inverse: var(--kern-color-schleswig-holstein-neutral-025);
+    --kern-color-layout-background-hued: var(--kern-color-schleswig-holstein-neutral-025);
+    --kern-color-layout-background-default-surface: var(--kern-color-schleswig-holstein-neutral-025);
+    --kern-color-layout-background-level-1: var(--kern-color-schleswig-holstein-neutral-025);
+    --kern-color-layout-background-level-1-surface: var(--kern-color-white);
+    --kern-color-layout-background-level-2: var(--kern-color-white);
+    --kern-color-layout-background-level-2-surface: var(--kern-color-schleswig-holstein-neutral-025);
+    --kern-color-action-default: var(--kern-color-schleswig-holstein-primary-850);
+    --kern-color-action-focus-default: var(--kern-color-schleswig-holstein-neutral-700);
+    --kern-color-form-input-border: var(--kern-color-schleswig-holstein-neutral-900);
+    --kern-color-feedback-default: var(--kern-color-schleswig-holstein-neutral-700);
+    --kern-color-feedback-default-background: var(--kern-color-schleswig-holstein-neutral-100);
+    --kern-color-decorative-brand-default: var(--kern-color-schleswig-holstein-secondary-550);
+    --kern-color-decorative-border-default: var(--kern-color-schleswig-holstein-neutral-200);
+    --kern-color-decorative-border-level-1: var(--kern-color-schleswig-holstein-neutral-300);
+    --kern-color-decorative-border-level-2: var(--kern-color-schleswig-holstein-neutral-200);
+    --kern-color-form-input-background: var(--kern-color-schleswig-holstein-neutral-025);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kern-color-layout-border: var(--kern-color-schleswig-holstein-neutral-500);
+    --kern-color-layout-border-level-1: var(--kern-color-schleswig-holstein-neutral-450);
+    --kern-color-layout-border-level-2: var(--kern-color-schleswig-holstein-neutral-400);
+    --kern-color-layout-text-default: var(--kern-color-schleswig-holstein-neutral-025);
+    --kern-color-layout-text-muted: var(--kern-color-schleswig-holstein-neutral-250);
+    --kern-color-layout-text-inverse: var(--kern-color-schleswig-holstein-neutral-950);
+    --kern-color-layout-background-hued: var(--kern-color-schleswig-holstein-neutral-950);
+    --kern-color-layout-background-default-surface: var(--kern-color-schleswig-holstein-neutral-950);
+    --kern-color-layout-background-level-1: var(--kern-color-schleswig-holstein-neutral-950);
+    --kern-color-layout-background-level-1-surface: var(--kern-color-schleswig-holstein-neutral-900);
+    --kern-color-layout-background-level-2: var(--kern-color-schleswig-holstein-neutral-900);
+    --kern-color-layout-background-level-2-surface: var(--kern-color-schleswig-holstein-neutral-950);
+    --kern-color-action-default: var(--kern-color-schleswig-holstein-primary-150);
+    --kern-color-action-focus-default: var(--kern-color-schleswig-holstein-neutral-300);
+    --kern-color-form-input-border: var(--kern-color-schleswig-holstein-neutral-050);
+    --kern-color-feedback-default: var(--kern-color-schleswig-holstein-neutral-050);
+    --kern-color-feedback-default-background: var(--kern-color-schleswig-holstein-neutral-700);
+    --kern-color-decorative-brand-default: var(--kern-color-schleswig-holstein-secondary-550);
+    --kern-color-decorative-border-default: var(--kern-color-schleswig-holstein-neutral-700);
+    --kern-color-decorative-border-level-1: var(--kern-color-schleswig-holstein-neutral-650);
+    --kern-color-decorative-border-level-2: var(--kern-color-schleswig-holstein-neutral-600);
+    --kern-color-form-input-background: var(--kern-color-schleswig-holstein-neutral-900);
+  }
+}
+[data-kern-theme=light],
+.kern-light {
+  --kern-color-layout-border: var(--kern-color-schleswig-holstein-neutral-500);
+  --kern-color-layout-border-level-1: var(--kern-color-schleswig-holstein-neutral-600);
+  --kern-color-layout-border-level-2: var(--kern-color-schleswig-holstein-neutral-500);
+  --kern-color-layout-text-default: var(--kern-color-schleswig-holstein-neutral-950);
+  --kern-color-layout-text-muted: var(--kern-color-schleswig-holstein-neutral-650);
+  --kern-color-layout-text-inverse: var(--kern-color-schleswig-holstein-neutral-025);
+  --kern-color-layout-background-hued: var(--kern-color-schleswig-holstein-neutral-025);
+  --kern-color-layout-background-default-surface: var(--kern-color-schleswig-holstein-neutral-025);
+  --kern-color-layout-background-level-1: var(--kern-color-schleswig-holstein-neutral-025);
+  --kern-color-layout-background-level-1-surface: var(--kern-color-white);
+  --kern-color-layout-background-level-2: var(--kern-color-white);
+  --kern-color-layout-background-level-2-surface: var(--kern-color-schleswig-holstein-neutral-025);
+  --kern-color-action-default: var(--kern-color-schleswig-holstein-primary-850);
+  --kern-color-action-focus-default: var(--kern-color-schleswig-holstein-neutral-700);
+  --kern-color-form-input-border: var(--kern-color-schleswig-holstein-neutral-900);
+  --kern-color-feedback-default: var(--kern-color-schleswig-holstein-neutral-700);
+  --kern-color-feedback-default-background: var(--kern-color-schleswig-holstein-neutral-100);
+  --kern-color-decorative-brand-default: var(--kern-color-schleswig-holstein-secondary-550);
+  --kern-color-decorative-border-default: var(--kern-color-schleswig-holstein-neutral-200);
+  --kern-color-decorative-border-level-1: var(--kern-color-schleswig-holstein-neutral-300);
+  --kern-color-decorative-border-level-2: var(--kern-color-schleswig-holstein-neutral-200);
+  --kern-color-form-input-background: var(--kern-color-schleswig-holstein-neutral-025);
+}
+[data-kern-theme=dark],
+.kern-dark {
+  --kern-color-layout-border: var(--kern-color-schleswig-holstein-neutral-500);
+  --kern-color-layout-border-level-1: var(--kern-color-schleswig-holstein-neutral-450);
+  --kern-color-layout-border-level-2: var(--kern-color-schleswig-holstein-neutral-400);
+  --kern-color-layout-text-default: var(--kern-color-schleswig-holstein-neutral-025);
+  --kern-color-layout-text-muted: var(--kern-color-schleswig-holstein-neutral-250);
+  --kern-color-layout-text-inverse: var(--kern-color-schleswig-holstein-neutral-950);
+  --kern-color-layout-background-hued: var(--kern-color-schleswig-holstein-neutral-950);
+  --kern-color-layout-background-default-surface: var(--kern-color-schleswig-holstein-neutral-950);
+  --kern-color-layout-background-level-1: var(--kern-color-schleswig-holstein-neutral-950);
+  --kern-color-layout-background-level-1-surface: var(--kern-color-schleswig-holstein-neutral-900);
+  --kern-color-layout-background-level-2: var(--kern-color-schleswig-holstein-neutral-900);
+  --kern-color-layout-background-level-2-surface: var(--kern-color-schleswig-holstein-neutral-950);
+  --kern-color-action-default: var(--kern-color-schleswig-holstein-primary-150);
+  --kern-color-action-focus-default: var(--kern-color-schleswig-holstein-neutral-300);
+  --kern-color-form-input-border: var(--kern-color-schleswig-holstein-neutral-050);
+  --kern-color-feedback-default: var(--kern-color-schleswig-holstein-neutral-050);
+  --kern-color-feedback-default-background: var(--kern-color-schleswig-holstein-neutral-700);
+  --kern-color-decorative-brand-default: var(--kern-color-schleswig-holstein-secondary-550);
+  --kern-color-decorative-border-default: var(--kern-color-schleswig-holstein-neutral-700);
+  --kern-color-decorative-border-level-1: var(--kern-color-schleswig-holstein-neutral-650);
+  --kern-color-decorative-border-level-2: var(--kern-color-schleswig-holstein-neutral-600);
+  --kern-color-form-input-background: var(--kern-color-schleswig-holstein-neutral-900);
+}
